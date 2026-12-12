@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --accent: #ff6b2b;
+    --accent-light: #ff8f59;
+    --bg-primary: #050507;
+    --bg-secondary: #09090d;
+  }
+
+  html {
+    background-color: #050507;
+    color: #f1f5f9;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #050507;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #07070b;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #22222d;
+    border-radius: 9999px;
+    border: 2px solid #07070b;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff6b2b;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: linear-gradient(
+      145deg,
+      rgba(20, 20, 29, 0.72) 0%,
+      rgba(12, 12, 18, 0.85) 100%
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 20px 50px -15px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-card-hover {
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(255, 107, 43, 0.42);
+    box-shadow:
+      0 24px 60px -12px rgba(0, 0, 0, 0.85),
+      0 0 35px -8px rgba(255, 107, 43, 0.22),
+      inset 0 1px 0 0 rgba(255, 143, 89, 0.16);
+  }
+
+  .orange-glow-text {
+    background: linear-gradient(135deg, #ffffff 10%, #ffb38a 55%, #ff6b2b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300;
+    background: linear-gradient(135deg, #ff6b2b 0%, #e04e10 100%);
+    box-shadow: 0 10px 30px -8px rgba(255, 107, 43, 0.55);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 38px -6px rgba(255, 107, 43, 0.72);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-slate-200 transition-all duration-300;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+  }
+
+  .btn-secondary:hover {
+    @apply text-white;
+    background: rgba(255, 107, 43, 0.1);
+    border-color: rgba(255, 107, 43, 0.45);
+    transform: translateY(-2px);
+  }
+}
+
+/* Futuristic grid background */
+.bg-cyber-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
