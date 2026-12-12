@@ -6,6 +6,8 @@ node_modules
 # Build outputs
 dist
 dist-ssr
+build/
+build
 *.local
 
 # Environment files
@@ -31,3 +33,15 @@ Thumbs.db
 
 .vercel
 .env*
+*.pem
+*.key
+!.env.example
+
+# Private keys & credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+credentials*.json
+*.secret
